@@ -1,0 +1,2011 @@
+[#Field : default]
+	
+	Add		: Tooltip	: $$DescName
+	
+[#Form: SalesColor]
+ 
+	Option 			: Fromone  : @@IsSales 
+	
+
+[!Form: Fromone] 
+	
+	Delete			: Print			:  Printed Invoice
+	Add 			: print 		:  MainReport
+ 
+[Report: MainReport]
+
+	Title			: "Print"	
+	Use				: Printed Invoice
+	Delete			: Form
+	Add				: Form		: M AJIO
+	Object			: Voucher	: ##VoucherID
+	Set 			: SVPrintOrientation: $$SysName:Portrai
+	
+
+
+;======================================== Aligment Issue  =============================================================
+
+
+	
+/*[Form: M AJIO]
+	
+	Top Part		: Adders_Top_Part,Invoice_date_Top_Part2,Bill_Ship_Top_Part3,CustomerInfo_P4
+	
+	Part			: Mid_Part1,MidPart2,
+
+[Part: Adders_Top_Part]
+	
+	Left Part		: Adders_Top_Part_LP1 
+	;Part			: InvoieQRCode_P1
+	Right Part		: Cus_Info_Top_Part_RP1	
+	
+[Part: Adders_Top_Part_LP1]
+	
+	Height			: 20 % Page
+	Width			: 50 % Page
+	Border			: Thin Box
+	Line			: Adders_Top_Part_L1,Adders_Top_Part_L2,Adders_Top_Part_L3,Adders_Top_Part_L4,GST_NO_TOP_part_L5/*,Tax_Invoice_L6*/
+	
+/*[Line: Adders_Top_Part_L1]
+	
+	Space Top		: 1
+	Field			: Adders_Top_Part_L1_Fi1;,Tax_Invoice_Fi1
+	
+[Field: Adders_Top_Part_L1_Fi1]
+	
+	Set as			: "Seller/Consignor"
+	Full Width		: Yes
+	Indent			: 2
+	Style			: Normal Bold
+	
+[Field: Tax_Invoice_Fi1]
+	
+	Set as			: "TAX INVOICE"
+	Full Width		: Yes
+	Style			: Normal Bold
+	Space Right		: 2 % Page
+	
+[Line: Adders_Top_Part_L2]
+	
+	Space Top		: 0.50
+	Field			: Adders_Top_Part_L2_Fi2;,Recipient_Fi2
+	
+[Field: Adders_Top_Part_L2_Fi2]
+	
+	Set as			: "RELIANCE RETAIL LIMITED"
+	Full Width		: Yes
+	Indent			: 2
+	Style			:  Normal Bold
+	
+[Field: Recipient_Fi2]
+	
+	Set as			: "ORIGINAL FOR RECIPIENT"
+	Full Width		: Yes
+	Width			: 10
+	Space Left		: 0.50 % Page
+	Style			: Normal Bold
+	
+[Line: Adders_Top_Part_L3]
+	
+	Space Top		: 0.50
+	Field			: Adders_Top_Part_L3_Fi3
+	
+[Field: Adders_Top_Part_L3_Fi3]
+	
+	Set as			: "Korum Mall Cadbury Compound Off Eastern Highway"
+	Full Width		: Yes
+	Indent			: 2
+	
+[Line: Adders_Top_Part_L4]
+	
+	Space Top		: 0.50
+	Space Bottom	: 2
+	Field			: Adders_Top_Part_L4_Fi4
+	
+[Field: Adders_Top_Part_L4_Fi4]
+	
+	Set as			: "Mumbai,Maharashtra 400601"
+	Full Width		: Yes
+	Indent			: 2
+	
+[Line: GST_NO_TOP_part_L5]
+	
+	Space Top		: 1
+	Field			: GST_NO_TOP_part_L5_Fi5,GST_NO_TOP_part_L5_Fi6
+	
+[Field: GST_NO_TOP_part_L5_Fi5]
+	
+	Use				: ShortPrompt
+	Set as			: "GSTIN"
+	Indent			: 2
+	Style			: Normal Bold
+	
+[Field: GST_NO_TOP_part_L5_Fi6]
+	
+	Set as			: "878ABRE45678NUMI"
+	Indent			: 1
+	Style			: Normal Bold
+	
+/*[Line: Tax_Invoice_Fi1]
+	
+	Space Top		: 1
+	Field			: Tax_Invoice_L6_Fi6*/
+	
+/*[Part: InvoieQRCode_P1]
+	
+	Height			: 20 % Page
+	Width			: 30 % Page
+	Border			: Thin Box
+	Line			: InvoieQRCode_P1_L1
+	
+[Line: InvoieQRCode_P1_L1]
+	
+	Space Top		: 1
+	Field			: InvoieQRCode_P1_L1_Fi1
+	
+[Field: InvoieQRCode_P1_L1_Fi1]
+	
+	Set as			: "TAX INVICE"
+	Indent			: 1
+	
+
+[Part: Cus_Info_Top_Part_RP1]
+	
+	Height			: 20 % Page
+	Width			: 50 % Page
+	Border			: Thin Box
+	Line			: Cus_Info_Top_Part_RP1_L1,Cus_supp_Li2,Email_Top_Part_RP1_l3
+	
+[Line: Cus_Info_Top_Part_RP1_L1]
+	
+	Space Top		: 1
+	Field			: Cus_Info_Top_Part_RP1_L1_Fi1
+	
+[Field: Cus_Info_Top_Part_RP1_L1_Fi1]
+	
+	Set as			: "AJIO"
+	Full Width		: Yes
+	Style			: Extra Large Bold
+	Align			: Right
+
+[Line: Cus_supp_Li2]
+	
+	Space Top		: 0.50
+	Field			: Cus_supp_Li2_Fi2,Cus_supp_Number_Li2_Fi3
+	
+[Field: Cus_supp_Li2_Fi2]
+	
+	Set as			: "Customer Support		:"
+	Full Width		: Yes
+	Style			: Large Bold
+	Align			: Right	
+	Style			: Normal Bold
+	
+[Field: Cus_supp_Number_Li2_Fi3]
+	
+	Set as			: "8754-315709"
+	Style			: Normal Bold
+	
+[Line: Email_Top_Part_RP1_l3]
+	
+	Space Top		: 1
+	Field			: Email_Top_Part_RP1_l3_Fi3,Email_Top_Part_RP1_l3_Fi4
+	
+[Field: Email_Top_Part_RP1_l3_Fi3]
+	
+	Set as			: "Email		: "
+	Style			: Normal Bold
+	Full Width		: Yes
+	Align			: Right
+	
+[Field: Email_Top_Part_RP1_l3_Fi4]
+	
+	Set as			: "Custamer4578@gmail.com"
+	Align			: Right
+	Style			: Normal Bold
+	
+[Part: Invoice_date_Top_Part2]
+	
+	Left Part	: Invoice_Number_LP1
+	Right Part	: Date_RP1
+[Part: Invoice_Number_LP1]
+	
+	Height		: 4 % Page
+	Width		: 50 % page
+	Border		: Thin Box
+	Line		: Invoice_Number_LP1_L1 
+	
+[Line: Invoice_Number_LP1_L1 ]
+	
+	Space Top	: 1 % Page
+	Field		: Invoice_Number_LP1_L1_Fi1,Invoice_Number_LP1_L1_Fi2
+	
+[Field: Invoice_Number_LP1_L1_Fi1]
+	
+	Set as		: "Tax Invoice		:"
+	Style		: Normal Bold
+	Full Width	: Yes
+	Indent		: 2
+	
+[Field: Invoice_Number_LP1_L1_Fi2]
+	
+	Set as		: "AFYU9876345"
+	Full Width	: Yes
+	Style		: Normal Bold
+	Align		: Left
+	
+[Part: Date_RP1]
+	
+	Height		: 4 % Page
+	Width		: 50 % Page
+	Border		: Thin Box
+	Line		: Date_RP1_L1
+	
+[Line: Date_RP1_L1]
+	
+	Space Top	: 1
+	Field		: Date_RP1_L1_Fi1,Date_RP1_L1_Fi2
+	
+[Field: Date_RP1_L1_Fi1]
+	
+	Set as		: "Date		:"
+	Full Width	: Yes
+	Align		: Right
+	Style		: Normal Bold
+	
+[Field: Date_RP1_L1_Fi2]
+	
+	Set as		: "12-09-2025"
+	Align		: Right
+	Style		: Normal Bold
+	
+[Part: Bill_Ship_Top_Part3]
+	
+	Left Part	: Bill_To1_LP1
+	Right Part	: ship_From_RP11
+	
+[Part: Bill_To1_LP1]
+	
+	Height		: 20 % Page
+	Width		: 50 % Page
+	Border		: Thin Box
+	Line		: Bill_Ship_Top_Part3_L1,Adders_Top_Paer_L2,State_name_Top_Part_L3;,GSTIN_Top_Part_L4
+	
+[Line: Bill_Ship_Top_Part3_L1]
+	
+	Space Top	: 1
+	Field		: Bill_Ship_Top_Part3_L1_Fi1,Bill_Ship_Top_Part3_L1_Fi2
+	
+[Field: Bill_Ship_Top_Part3_L1_Fi1]
+	
+	Use			: MediumPrompt
+	Set as		: "Recipient Address	: "
+	Indent		: 2
+	Style		: Normal Bold
+	
+
+[Field: Bill_Ship_Top_Part3_L1_Fi2]
+	
+	Set as		: "Virta Hema"
+	Style		: Normal Bold
+	Indent		: 1
+	
+[Line: Adders_Top_Paer_L2]
+	
+	Space Top	: 0.50
+	Field		: Adders_Top_Paer_L2_Fi2,Adders_Top_Paer_L2_Fi3
+	
+[Field: Adders_Top_Paer_L2_Fi2]
+	
+	Use			: MediumPrompt
+	Set as		: "Addres"
+	Indent		: 2
+	
+[Field: Adders_Top_Paer_L2_Fi3]
+	
+	Set as		: "Thillaiganga Nager"
+	Indent		: 1
+	
+[Line: State_name_Top_Part_L3]
+
+	Space Top	: 0.50
+	Field		: State_name_Top_Part_L3_Fi3,State_name_Top_Part_L3_Fi4
+	
+[Field: State_name_Top_Part_L3_Fi3]
+	
+	Use			: MediumPrompt
+	Set as		: "State"
+	Indent		: 2
+	
+[Field: State_name_Top_Part_L3_Fi4]
+	
+	Set as		: "Tamil Nadu"
+	Indent		: 1
+	
+[Line: GSTIN_Top_Part_L4]
+	
+	Space Top	: 0.50
+	Field		: GSTIN_Top_Part_L4_Fi4,GSTIN_Top_Part_L4_Fi5
+	
+[Field: GSTIN_Top_Part_L4_Fi4]
+	
+	Use			: MediumPrompt
+	Set as		: "GSTIN"
+	Indent		: 2
+	
+[Field: GSTIN_Top_Part_L4_Fi5]
+	
+	Set as		: "JG0876NNKH9876568"
+	Indent		: 1
+	
+
+[Part: ship_From_RP11]
+	
+	Height		: 20 % Page
+	Width		: 50 % Page
+	Border		: Thin Box
+	Line		: ship_From_RP11_l1,Adders_L2,StateName_L3
+	
+
+[Line: ship_From_RP11_l1]
+	
+	Space Top	: 1
+	Field		: ship_From_RP11_l1_Fi2,ship_From_RP11_l1_Fi3
+	
+[Field: ship_From_RP11_l1_Fi2]
+	
+	Use			: MediumPrompt
+	Set as		: "Ship TO"
+	Indent		: 2
+	Style		: Normal Bold
+	
+[Field: ship_From_RP11_l1_Fi3]
+	
+	Set as		: "REDTAPE LIMITED"
+	Indent		: 1
+	Style		: Normal Bold
+	
+[Line: Adders_L2]
+	
+	Space Top	: 0.50
+	Field		: Adders_L2_Fi2,Adders_L2_Fi3
+	
+[Field: Adders_L2_Fi2]
+	
+	Use			: MediumPrompt
+	Set as		: "Address"
+	Indent		: 2
+	
+[Field: Adders_L2_Fi3]
+	
+	Set as		: "Chennai,MGR Street"
+	Indent		: 1
+	
+[Line: StateName_L3]
+	
+	Space Top	: 0.50
+	Field		: StateName_L3_Fi3,StateName_L3_Fi5
+	
+[Field: StateName_L3_Fi3]
+	
+	Use			: MediumPrompt
+	Set as		: "State Name"
+	Indent		: 2
+	
+[Field: StateName_L3_Fi5]
+	
+	Set as		: "Tamil Nadu"
+	Indent		: 1
+	
+[Part: CustomerInfo_P4]
+	
+   Left Part	:  CustomerInfo_LF_P1
+   Right Part	: QRCode_RP1
+   
+[Part: CustomerInfo_LF_P1]
+	
+
+	Height		: 20 % Page
+	Width		: 50 % Page
+	Border		: Thin Box
+	Line		: ship_From_RP1_L1,StateCode_L2,PlaceOfSupply_L3,CustomerGSTIN_L4
+	
+[Line:  ship_From_RP1_L1]
+	
+	Space Top	: 1
+	Field		:  ship_From_RP1_L1_Fi1,MobileNo_Fi2
+	
+[Field: ship_From_RP1_L1_Fi1]
+	
+	Use			: MediumPrompt
+	Set as		: "Mobile No"
+	Indent		: 1
+	
+[Field: MobileNo_Fi2]
+	
+	Set as		: "98723-87543"
+	Indent		: 1
+	
+[Line: StateCode_L2]
+	
+	Space Top	: 0.50
+	Field		: StateCode_L2_Fi2,StateCode_Fi3
+	
+[Field: StateCode_L2_Fi2]
+	
+	Use			: MediumPrompt
+	Set as		: "State Code"
+	Indent		: 1
+	
+[Field: StateCode_Fi3]
+	
+	 Set as		: "33"
+	 Indent		: 1
+	 
+[Line: PlaceOfSupply_L3]
+	
+	Space Top	: 0.50
+	Field		: PlaceOfSupply_L3_Fi3,PlaceOfSupply_Fi4
+	
+[Field: PlaceOfSupply_L3_Fi3]
+	
+ 	Use			: MediumPrompt
+	Set as		: "Place Of Supply"
+	Indent		: 1
+	
+[Field: PlaceOfSupply_Fi4]
+	
+	Set as		: "TN"
+	Indent		: 1
+	
+[Line: CustomerGSTIN_L4]
+	
+	Space Top	: 0.50
+	Field		: CustomerGSTIN_L4_Fi4,CustomerGSTIN_Fi5
+	
+[Field: CustomerGSTIN_L4_Fi4]
+	
+	Use			: MediumPrompt
+	Set as		: "CustomerGSTIN"
+	Indent		: 1
+	
+[Field: CustomerGSTIN_Fi5]
+	
+	Set as		: "UNREGISTERED"
+	Indent		: 1
+	
+[Part: QRCode_RP1]
+	
+	Height		: 20 % Page
+	Width		: 50 % Page
+	Border		: Thin Box
+	Line		: QRCode_RP1_L1
+	
+[Line: QRCode_RP1_L1]
+	
+	Space Top	: 1
+	Field		: QRCode_RP1_L1_Fi1
+	
+[Field: QRCode_RP1_L1_Fi1]
+	
+	Set as		: "Orginal For Recipient"
+	Align		: Center	
+	Style		: Normal Bold
+	Full Width	: Yes
+	
+[Part:  Mid_Part1]
+	
+	Left Part	: Order_Number_LP1
+	Right Part	: ModeOfPayment_RP1
+	
+[Part: Order_Number_LP1]
+	
+	Height		: 5 % Page
+	Width		: 50  % Page
+	Border		: Thin Box
+	Line		: Order_Number_LP1_L1
+	
+[Line: Order_Number_LP1_L1]
+	
+	Space Top	: 1
+	Field		: Order_Number_LP1_L1_Fi1,Order_Number_LP1_L1_Fi2
+	
+[Field: Order_Number_LP1_L1_Fi1]
+	
+	Use			: MediumPrompt
+	Set as		: "Order Number"
+	Indent		: 2
+	Style		: Normal Bold
+	
+[Field: Order_Number_LP1_L1_Fi2]
+	
+	Set as		: "FN3649602079"
+	Style		: Normal Bold	
+	
+[Part: ModeOfPayment_RP1]
+	
+	Height		: 5 % Page
+	Width		: 50  % Page
+	Border		: Thin Box
+	Line		: ModeOfPayment_RP1_L1
+	
+[Line: ModeOfPayment_RP1_L1]
+	
+	Space Top	: 1
+	Field		: ModeOfPayment_RP1_L1_Fi1,ModeOfPayment_RP1_L1_Fi2
+	
+[Field: ModeOfPayment_RP1_L1_Fi1]
+	
+	Use			: MediumPrompt
+	Set as		: "MOde Of Payment"
+	Indent		: 2
+	Style		: Normal Bold 
+	
+[Field: ModeOfPayment_RP1_L1_Fi2]
+	
+	Set as		: "COD"
+	Indent		: 2
+	Style		: Normal Bold 
+
+[Part: MidPart2]
+	
+	;Height		: 50 % page
+	Width		: 100 % page
+	Line		: MidPart2_L1
+	Border		: Thin Box
+	;Common Border	: Yes
+	
+[Line: MidPart2_L1]
+	
+	Space Top	: 1
+	Border		: Thin Bottom
+	Field		: MidPart2_L1_Fi2
+	Space Bottom: 1
+	
+	
+[Field: MidPart2_L1_Fi2]
+	
+	Set as		: "Item Details"
+	Indent		: 1
+	Style		: Normal Bold
+	;Border		: Thin Bottom
+	Full Width	: Yes
+;========================================================REFARANCE CODE===============================================
+	
+/*[Part: CustomerInfo_P4]
+	
+	Height		: 20 % Page
+	Width		: 100 % Page
+	Border		: Thin Box
+	Line		: CustomerInfo_P4_L1
+	
+[Line: CustomerInfo_P4_L1]
+	
+	Space Top	: 1
+	Field		: CustomerInfo_P4_L1_Fi1
+	
+[Field: CustomerInfo_P4_L1_Fi1]
+	
+	Set as		: ""*/
+	
+/*[Part: CGST_LP2]
+	
+	Width			: 20 % Page
+	Border			: Thin Box
+	Part			: CGST_LP2top,CGST_LP2bto
+	Vertical: Yes
+	
+[Part:CGST_LP2top]
+	
+	Line			: CGST_LP2_L1
+	
+[Part:CGST_LP2bto]	
+	
+	Line			: CGSTRate_L2
+	Common Border	: Yes*/ 
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+;================================ Second New AJIO Invoice [Code] =======================================================
+
+[Form: M AJIO]
+	
+	Top Part		: SellerConsignor_Top_Part1,InvoiceDate_Top_part1,BuyerShip_part3,OrderPayment_P4
+	
+	Part			: MidPart_Items,Total_MidPart2,Mid_part3,AllTaxValue_MidPart4,MidPart5_TaxValu
+	
+	Bottom Part	: BottomPart1_Total1,TotalInvoiceValue_BP2,TotalInwordBP3,Carrier_BP4,SignatoryBP5
+	
+;[Part: SellerConsignor_Top_Part1]
+	
+	;Left Part 		: sellerConsigno_LP1
+	;Part			: QRCode_P1
+	;Right Part		: Custamor_RP1
+	
+/*[Part: SellerConsignor_Top_Part1]
+	
+	Height			: 40 % Page
+	Width			: 100 % Page
+	Border			: Thin Box                                                      
+	Part			: TitalPart
+	Vertical		: Yes
+	
+[Part: TitalPart]
+	 
+	Left Part 		: Company_LP1
+	Part			: Recipit_p1
+	Right Part		: Logo_p1
+	
+[Part:  Company_LP1]
+	
+	Width			: 40 % page
+	Line			: QRCode_P1_L1,Company_L1
+	
+[Part: Logo_p1]
+	
+	Width			: 30 % page
+	Line			: Custamor_RP1_L1
+	
+[Part: Recipit_p1]
+	
+	Width			: 30 % Page
+	Line			: Recipit_p1_L1
+	
+[Line: QRCode_P1_L1]
+	
+	Space Top		: 1
+	Field			: QRCode_P1_L1_Fi1
+	
+[Line: Company_L1]
+	
+	Space Top		: 0.50
+	Field			: Company_L1_Fi1
+	
+[Field: QRCode_P1_L1_Fi1]
+	
+	Set as		: "QRCode"
+	Full Width	: Yes
+	Align		: Left
+	
+[Field: Company_L1_Fi1]
+	
+	Set as		: "Seller/Consignor"
+	Indent		: 2
+	Style		: Normal Bold
+	
+[Line: Custamor_RP1_L1]
+		
+	Space Top		: 1
+	Field			: Custamor_Fi1
+	
+[ Field	: Custamor_Fi1] 
+		
+	Set as			: "Invoice"
+	Align			: Center
+	Full Width		: Yes
+
+[Line: Recipit_p1_L1]
+	
+	Space Top	: 1
+	Field		: Recipit_p1_L1_Fi1
+	
+[Field: Recipit_p1_L1_Fi1]
+	
+	Set as		: "Recipit"
+	Align		: Center	
+	Full Width	: yes*/
+	
+	
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	;Local	: Field	: sellerConsigno_L1_ : Set as	: "Tax Invoice"
+	
+	
+[Part: SellerConsignor_Top_Part1]
+	
+	Left Part		: SellerConsignor_LP1
+	Part			: QRCode_P1
+	Right Part		: Custamor_RP1
+	
+
+
+[Part: SellerConsignor_LP1]
+	
+	Height			: 20 % Page
+	Width			: Yes
+	Border			: Thin Top
+	Line			:  sellerConsigno_LP1_L1, RelianceRetailLimited_L1,Addders_L3, Stare_L4,GSTIN_L5
+
+	
+[Line: sellerConsigno_LP1_L1]
+	
+	Space Top		: 1
+	Field			: sellerConsigno_LP1_L1_Fi1
+	
+[Field: sellerConsigno_LP1_L1_Fi1]
+	
+	Set as			: "SellerConsignor"
+	Indent			: 1
+	Style			: Normal Bold 
+	
+[Line: RelianceRetailLimited_L1]
+	
+	Space Top		: 0.50
+	Field			: RelianceRetailLimited_L1_Fi2
+	
+[Field:  RelianceRetailLimited_L1_Fi2]
+	
+	Set as			: "RelianceRetailLimited"
+	Indent			: 1
+	Style			: Normal Bold
+	
+[Line: Addders_L3]
+	
+	Space Top		: 0.50
+	Field			: Addders_L3_Fi3
+	
+[Field: Addders_L3_Fi3]
+	
+	Set as			: "Korum Mall Cadbury Compound Off Eastern Highway"
+	Indent			: 1
+	
+[Line: Stare_L4]
+	
+	Space Top		: 0.50
+	Space Bottom	: 2
+	Field			: Stare_L4_Fi4
+	
+[Field: Stare_L4_Fi4]
+	
+	Set as			: "MUMBAI,Maharashtra"
+	Indent			: 1
+	Style			: Normal Bold
+	
+[Line: GSTIN_L5]
+	
+	Space Top		: 1
+	;Border			: Thin Bottom
+	Space Bottom	: 8
+	Field			: GSTIN_L5_Fi5,GSTIN_L5_Fi6
+	
+[Field: GSTIN_L5_Fi5]
+	
+	Use				: ShortPrompt
+	Set as			: "GSTIN"
+	Indent			: 1
+	Style			: Normal Bold 
+	
+[Field: GSTIN_L5_Fi6]
+	
+	Set as			: $ConsigneeGSTIN
+	Style			: Normal Bold 
+	
+[Part: QRCode_P1]
+	
+	 ;Width			: 30 % page
+	Border			: Thin Bottom
+	Width			: 30 % Page
+	Height			: 20 % Page
+	Graph Type		: $$LocaleString:@@StockItemQRFormulas
+	Line			: ExpinvLogo;QRCode_P1_L1,OriginalForRecipient_L2,QRCodeL3
+	Local			: Field	: ExpinvLogo : Full Width	: Yes
+	Local			: Field	: ExpinvLogo : 	Align		: Center
+	
+[System: Formula]
+	
+	StockItemQRFormulas	:$$LocaleString:"QRCode\"+$$LocaleString:@@GSTCurntVchMSTID+$$LocaleString:"-StockItem.JPG"
+	
+
+	
+	
+[Line: QRCode_P1_L1]
+	
+	Space Top		: 1
+	Border			: Thin Top
+	Field			: QRCode_P1_L1_Fi1
+	
+[Field: QRCode_P1_L1_Fi1]
+	
+	Set as			: "TAX Invoice"
+	Indent			: 3
+	
+[Line: OriginalForRecipient_L2]
+	
+	Space Top		: 0.50
+	Field			: OriginalForRecipient_L2_Fi2
+	
+[Field: OriginalForRecipient_L2_Fi2]
+	
+	Set as			: "Original For Recipient"
+	Align			: Center
+	
+[Line: QRCodeL3]
+	
+	Space Top		: 0.50
+	;Border			: Thin Bottom
+	Space Bottom	: 8
+	Field			: QRCodeL3_Fi3
+	
+[Field: QRCodeL3_Fi3]
+	
+	Set as			: "QRCode"
+	Align			: Center
+	
+[Part: Custamor_RP1]
+	
+	; Width			: 35 % page
+	 Border			: Thin Top
+	Line			: Custamor_RP1_L1,CustomerSupport,Email_L3
+	
+[Line: Custamor_RP1_L1]
+	
+	Space Top		: 1
+	Field			: Custamor_RP1_L1_Fi1
+	
+[Field: Custamor_RP1_L1_Fi1]
+	
+	Set as			: "AJIO"
+	Align			: Right	
+	Style			: Extra Large Bold
+	Full Width		: Yes
+	
+[Line: CustomerSupport]
+	
+	Space Top		: 0.50
+	Field			: CustomerSupport_Fi2,CustomerSupport_Fi3
+
+	
+[Field: CustomerSupport_Fi2]
+	
+	Use				: MediumPrompt
+	Set as			: "Custamer Support"
+	Indent			: 2
+	Style			: Normal Bold
+	
+[Field: CustomerSupport_Fi3]
+	
+	Set as			: "1800-9887-9991"
+	Indent			: 1
+	Style			: Normal BOld
+	
+[Line: Email_L3]
+	
+	Space Top		: 0.50
+	Space Bottom	: 7.70
+	Border			: Thin Bottom
+	Field			: Email_L3_Fi3,Email_Fi2
+	
+
+[Field: Email_L3_Fi3]
+	
+	Use				: MediumPrompt
+	Set as			: "Email"
+	Indent			: 2
+	Style			: Normal Bold 
+	
+[Field: Email_Fi2]
+	
+	Set as			: "Customercare@ajio.com"
+	Style			: Normal Bold
+;========================================================================================================================
+
+	
+[Part: InvoiceDate_Top_part1]
+	
+	Left Part		: TaxInvoice_LP1
+	Right Part		: Date_RP1
+
+[Part: TaxInvoice_LP1]
+	
+	Height			: 4 % Page
+	Width			: 57 % Page
+	Border			: Thin Top
+	Line			: TaxInvoice_LP1_L1
+	
+[Line: TaxInvoice_LP1_L1]
+	
+	Space Top		: 1
+	Field			: TaxInvoice_LP1_L1,TaxInvoice_Fi2
+
+[Field:  TaxInvoice_LP1_L1]
+	
+	Use				: MediumPrompt
+	Set as			: "Tax Invoice No"
+	Indent			:  2
+	
+[Field: TaxInvoice_Fi2]
+	
+	Set as			: $VoucherNumber
+	
+
+[Part: Date_RP1]
+	
+	Width			: 50 % page
+	Line			: Date_RP1_L1
+		
+[Line: Date_RP1_L1]
+	
+	Space Top		: 1
+	Border			: Thin Bottom
+	Space Bottom	: 1
+	Field			: Date_RP1_L1_Fi1,Date_RP1_L1_Fi2
+	
+[Field: Date_RP1_L1_Fi1]
+	
+	Use				: MediumPrompt
+	Set as			: "Dated"
+	Indent			: 2
+	
+[Field: Date_RP1_L1_Fi2]
+	
+	Set as			: $Date
+	
+[Part: BuyerShip_part3]
+	
+	Left Part		: BuyerShip_part3_LP1
+	Part			: Conntact_Part1
+	Right Part		: ShipFromAdress_RP1
+	
+[Part: BuyerShip_part3_LP1]
+	
+	Height			: 20 % Page
+	Width			: 30 % Page
+	Border			: Thin Top
+	Line			: BuyerShip_part3_L1,Addres_Part_L2,
+
+	
+[Line: BuyerShip_part3_L1]
+	
+	Space Top		: 1
+	Field			: BuyerShip_part3_L1_Fi1,BuyerShip_part3_L1_Fi2
+
+	
+[Field: BuyerShip_part3_L1_Fi1]
+	
+	;Use				: MediumPrompt
+	Set as			: "Recipient Address No"
+	Indent			: 1
+	
+[Field: BuyerShip_part3_L1_Fi2]	
+
+
+	set as			: $PartyName
+	
+[Line: Addres_Part_L2]
+	
+	Space Top		: 0.50
+	Field			: Addres_Part_L2_Fi2,Addres_Fi3
+	
+[Field:  Addres_Part_L2_Fi2]
+	
+	;Use				: MediumPrompt
+	Set as			: "Adders"
+	Indent			:  1
+	
+[Field: Addres_Fi3]
+	
+	Set as			: $Address
+	
+[Part: Conntact_Part1]
+	
+	Width			: 30 % Page
+	Border			: Thin Top
+	Line			: Conntact_Part1_L1,StateName_L2,StateCode_3,CustomerGSTIN_L4
+	
+[Line: Conntact_Part1_L1]
+	
+	Space Top		: 1
+	Field			: Conntact_Part1_L1_Fi1,MobileNumber_Fi2
+	
+[Field: Conntact_Part1_L1_Fi1]
+	
+	use				: ShortPrompt
+	Set as			: "Mobile"
+	
+	
+[Field: MobileNumber_Fi2]
+	
+	Set as			: "67543-99870"
+	
+[Line: StateName_L2]
+	
+	Space Top		: 0.50
+	Field			: StateName_L2_Fi2,StateNameFi3
+	
+[Field: StateName_L2_Fi2]
+	
+	Use				: ShortPrompt
+	Set as			: "Palce Of Supply"
+	
+[Field: StateNameFi3]
+	
+	Set as			: $StateName
+	
+[Line: StateCode_3]
+	
+	Space Top		: 0.50
+	Field			: StateCode_3,StateCode_Fi4
+	
+[Field: StateCode_3]
+	
+	Use				: ShortPrompt
+	Set as			: "State Code"
+	
+[Field: StateCode_Fi4]
+	
+	Set as			: "33"
+	
+[Line: CustomerGSTIN_L4]
+	
+	Space Top		: 0.50
+	Field			: CustomerGSTIN_L4_Fi4,CustomerGSTIN_Fi5
+	
+[Field: CustomerGSTIN_L4_Fi4]
+
+	Use				: ShortPrompt
+	Set as			: "CusGSTIN"
+	
+[Field: CustomerGSTIN_Fi5]
+	
+	Set as			: $PartyGSTIN
+	
+[Part: ShipFromAdress_RP1]
+	
+	Width			: 35 % Page
+	;	Border			: Thin Top
+	Line			: ShipFromAdress_RP1_L1,Adders_L2
+	
+[Line: ShipFromAdress_RP1_L1]
+	
+	Space Top		: 1
+	Field			: ShipFromAdress_RP1_L1_Fi1 ,ShipFromAdress_Fi2 
+	
+[Field: ShipFromAdress_RP1_L1_Fi1]
+	
+	;Use				: MediumPrompt
+	Set as			: "Ship From Name"
+	
+[Field: ShipFromAdress_Fi2]
+	
+	Set as			: $BasicBuyerName
+	
+[Line: Adders_L2]
+	
+	Space Top		: 0.50
+	Field			: Adders_L2_Fi2, Adders_Fi3
+	
+[Field: Adders_L2_Fi2]
+	
+	;Use				: MediumPrompt
+	Set as			: "Adderss"
+
+[Field: Adders_Fi3]
+	
+	Set as			: $BasicBuyerAddress
+	
+[Part: OrderPayment_P4]
+	
+	Left Part		: OrderPayment_P4_LP1
+	Right Part		: ModeOfPayment_l2_RP1
+	
+[Part: OrderPayment_P4_LP1]
+	
+	Height			: 5 % Page
+	Width			: 60 % Page
+	Border			: Thin Top
+	Line			: OrderPayment_P4_L1,
+	
+[Line: OrderPayment_P4_L1]
+
+	Space Top		: 1
+	Field			: OrderPayment_P4_L1_Fi1,OrderPayment_Fi4
+	
+[Field: OrderPayment_P4_L1_Fi1]
+	
+	Use				: MediumPrompt
+	Set as			: "Order Number"
+	Indent			: 1
+	
+[Field: OrderPayment_Fi4]
+	
+	Set as			: $BasicPurchaseOrderNo
+	
+[Part: ModeOfPayment_l2_RP1]
+	
+	Width			: 51 % Page
+	Border			: Thin Top
+	Line			: ModeOfPayment_l2
+	
+[Line: ModeOfPayment_l2]
+	
+	Space Top		: 1
+	Field			: ModeOfPayment_l2,ModeOfPaymentFi3
+	
+[Field: ModeOfPayment_l2]
+	
+	Use				: MediumPrompt
+	Set as			: "Mode Of Payment "
+	Indent			: 1
+	
+[Field: ModeOfPaymentFi3]
+	
+	Set as			: $BasicDueDateOfPymt
+	
+[Part: MidPart_Items]
+	
+	Height			: 20 % Page
+	Width			:  yes
+	Border			: Thin Box
+	Line			: MidPart_Items_L1,Items_L2
+	Vertical		: Yes
+	Scroll			: Vertical
+	Float			: No
+	Repeat			: Items_L2	: Inventory Entries 
+	Common Border	: Yes
+	Total			: Total_Fi88
+	Total			: ItemsQTY_Fi3,Discount_Fi55,TotalTax_Fi77
+	
+	
+[Line: MidPart_Items_L1]
+	
+	Space Top		: 1
+	Space Bottom	: 2
+	Border			: Thin Bottom
+	Field			: MidPart_Items_L1_Fi1,HSNCode_Fi2,ItemQty_Fi3,UnitPrice_Fi4,Discount_Fi5,NetPrice_Fi6,TotalTax_Fi7,Total_Fi8
+	
+[Field: MidPart_Items_L1_Fi1]
+	
+	Set as			: "Items Detalis"
+	Indent			: 12
+	Border			: Thin Right
+	Width			: 28 % Page
+	
+[Field: HSNCode_Fi2]
+	
+	Set as			: "HSN CODE"
+	Border			: Thin Right
+	Width			: 11 % page
+	Indent			: 1
+	
+[Field: ItemQty_Fi3]
+	
+	Set as			: "Item QTY"
+	Border			: Thin Right
+	Width			: 10 % Page
+	Indent			: 1
+	
+[Field: UnitPrice_Fi4]
+	
+	Set as			: "UNIT PRICE"
+	Border			: Thin Right
+	Width			: 14 % Page
+	Indent			: 1
+	
+[Field: Discount_Fi5]
+	
+	Set as			: "Discount"
+	;Border			: Thin Right
+	Width			: 8 % page
+	Indent			: 1
+	
+[Field: NetPrice_Fi6]
+	
+	Set as			: "Net Price"
+	Border			: Thin Right
+	Width			: 15 % page
+	Indent			: 3
+	
+[Field: TotalTax_Fi7]
+	
+	Set as			: "Total Tax"
+	Border			: Thin Right
+	Width			: 8 % Page
+	Indent			: 1
+	
+[Field: Total_Fi8]
+	
+	Set as			: "Total"
+	Full Width		: Yes
+	Align			: Center
+	
+[Line: Items_L2]
+	
+	Space Top		: 1
+	Field			: Items_L2_Fi1,HsnCode_L2_Fi2,ItemsQTY_Fi3,UnitPrice_Fi44,Discount_Fi55,NetPrice_Fi66,TotalTax_Fi77,Total_Fi88
+
+	
+[Field: Items_L2_Fi1]
+	
+	Set as			: $StockItemName 
+	Indent			: 12
+	Border			: Thin Right
+	Width			: 28 % Page
+	
+[Field: HsnCode_L2_Fi2]
+
+	Set as			: $GSTItemHSNCodeEx   ;hsncode:stockitem:$stockitemname;$StockItemName.HSNcode;If $$InDisplayMode Then @@GSTMstHSNCode Else $tempGSTHSNCode ;If $$InDisplayMode Then @@GSTMstHSNDesc Else $tempGSTHSNDescriptio;HASCASHFLOW;HASDISCOUNTS ;$tempGSTHSNCode
+	Border			: Thin Right
+	Width			: 11 % page
+	Indent			: 1
+	
+[Field: ItemsQTY_Fi3]
+	
+	Set as			: $BILLEDQTY
+	Border			: Thin Right
+	Width			: 10 % Page
+	Indent			: 1
+	
+[Field: UnitPrice_Fi44]
+	
+	Set as			: $Rate
+	;Border			: Thin Right
+	Width			: 14 % Page
+	Indent			: 1
+	
+[Field: Discount_Fi55]
+	
+	Use         	: Number Field
+	Set as			: $Discount
+	Border			: Thin Right
+	Width			: 8 % page
+	Indent			: 1
+	Format      	: "NoZero,Percentage"
+	
+[Field: NetPrice_Fi66]
+	
+	Use				: Amount Field
+	Set as			: ($Rate*$BILLEDQTY)-($Rate*$BILLEDQTY)*$Discount/100
+	Width			: 15 % page
+	Indent			: 3
+	
+[Field: TotalTax_Fi77]
+	
+	Use				: Amount Field
+	Width			: 8 % Page
+	Indent			: 1
+	Set as			: ($Rate*$BILLEDQTY)*$IGSTrate/100;$IGSTrate;$AsAmount:$LedgerEntries[1,($$IsSysNameEqual:IGST:($GSTDutyHead:Ledger:$LedgerName))].RATEOFINVOICETAX;$GSTRATE:stockitem:$stockitemname /*($Rate*$BILLEDQTY)*/;BasicRateOfInvoiceTax ;"982";$$AsAmount:$LedgerEntries[1,($$IsSysNameEqual:CGST:($GSTDutyHead:Ledger:$LedgerName))].Amount
+
+
+[Field: Total_Fi88]
+	
+	Use				: Amount Field
+	Set as			:  #TotalTax_Fi77+#NetPrice_Fi66   ; "Toatal" ;$Amount
+	Full Width		: Yes
+	Align			: Center
+
+
+[Part: Total_MidPart2]
+	
+	Height			: 5 % Page
+	Width			: Yes
+	Border			: Thin Bottom
+	Line			: Total_MidPart2_L1
+	Common Border	: Yes
+	
+[Line: Total_MidPart2_L1]
+	
+	Space Top		: 1
+	;Border			: Thin Left
+	Field			: Total_MidPart2_L1_Fi1,HSNDummeyFi88 ,ItemQty_Fi2,UnitPrice_Fi3,Discount_Fi4,NetPrice_Fi5,TotalTax_Fi6,Total_Fi7
+	
+[Field: Total_MidPart2_L1_Fi1]
+	
+	Set as			: "Total"
+	Width			: 28 % Page
+	Indent			: 15
+	Border			: Thin Right
+	
+[Field: HSNDummeyFi88]
+	
+	Set as			: ""
+	Border			: Thin Right
+	Width			: 11 % Page
+	
+[Field: ItemQty_Fi2]
+	
+	Set as			: #ItemsQTY_Fi3  
+	Border			: Thin Right
+	Width			: 10 % Page
+	;Indent			: 15
+	
+[Field: UnitPrice_Fi3]
+	
+	Set as			: ""
+	Border			: Thin Right
+	Width			: 14 % Page
+	Indent			: 3
+	
+[Field: Discount_Fi4]
+	
+	Set as			: #Discount_Fi55 ;"1"
+	Border			: Thin Right
+	Width			: 8 % page
+	Indent			: 1
+	
+[Field: NetPrice_Fi5]
+	
+	Use				: Amount Field
+	Set as			: "1268.64";($Rate*$BILLEDQTY)-($Rate*$BILLEDQTY)*$Discount/100;
+	Border			: Thin Right
+	Width			: 15 % page
+	Indent			: 1
+	
+[Field: TotalTax_Fi6]
+	
+	
+	Set as			: #TotalTax_Fi77;"228.60"
+	Border			: Thin Right
+	Width			: 8 % Page
+	Indent			: 1
+	
+[Field: Total_Fi7]
+	Use				: Amount Field
+	Set as			: $Amount;"4555";$$Total:Total_Fi88;"1497" 
+	Full Width		: Yes
+	Align			: Center
+	
+[Part: Mid_part3]
+	
+	Height			: 5 % Page
+	Width			: 100 % Page
+	Line			: Mid_part3_L1
+	
+[Line: Mid_part3_L1]
+	
+	Space Top		: 1
+	Field			: Mid_part3_L1_Fi1
+	
+[Field: Mid_part3_L1_Fi1]
+	
+	Set as			: "Tax Summary"
+	Full Width		: Yes
+	Align			: Center	
+	Style			: Normal Bold
+	
+[Part: AllTaxValue_MidPart4]
+	
+
+	Left Part		: HSNCode_LP1,CGST_LP2,SGST_UTGSTLP3
+	Right Part		: IGST_RP1,Cess_RP1,TotalTaxValue_RP3
+	
+[Part: HSNCode_LP1]
+	
+	Height			: 1 %  page
+	Width			: 20 % Page
+	Border			: Thin Box
+	Line			: AllTaxValue_MidPart4_L1,;HSNCode_L2
+	
+	
+[Line: AllTaxValue_MidPart4_L1]	
+	
+	Space Top		: 5
+	Field			: AllTaxValue_MidPart4_L1_Fi1
+	
+[Field: AllTaxValue_MidPart4_L1_Fi1]
+	
+	Set as			: "HSN CODE"
+	Indent			: 5
+	
+[Part: CGST_LP2]
+	
+	Width			: 20 % Page
+	Border			: Thin Box
+	Part			: CGST_LP2top,CGST_LP2bto
+	Vertical: Yes
+	
+[Part:CGST_LP2top]
+	
+	Line			: CGST_LP2_L1
+	
+[Part:CGST_LP2bto]	
+	
+	Line			: CGSTRate_L2
+	Common Border	: Yes
+	
+[Line: CGST_LP2_L1]
+	
+	Space Top		: 1
+	Space Bottom	: 1
+	Field			: CGST_LP2_L1_Fi1
+	
+[Field: CGST_LP2_L1_Fi1]
+	
+	Set as			: "CGST"
+;	Indent			:  5
+	Align			: Center
+	Full Width		: Yes
+	
+[Line: CGSTRate_L2]
+	
+	Space Top		: 0.5
+	Space Bottom	: 0.5
+	Border			: Thin Top
+	Field			: Rate_L2_Fi2,Amount_Fi2	
+	
+[Field: Rate_L2_Fi2]
+	
+	Set as			: "Rate%"
+	Border			: Thin Right
+	Align			: Center
+	Full Width		: Yes
+	
+[Field: Amount_Fi2]
+	
+	Set as			: "Amount"
+	Align			: Center
+	Full Width		: Yes
+	
+[Part: SGST_UTGSTLP3]
+	
+	Width			: 20 % Page
+	Border			: Thin Box
+	;Line			: SGST_UTGSTLP13_L1,Rate_L2
+	Part			: SGST_UTGSTLP1,Rate_P1
+	Vertical		: Yes
+	
+[Part: SGST_UTGSTLP1]
+	
+	Line		: SGST_UTGSTLP1
+	
+[Part: Rate_P1]
+	
+	Line		: Rate_P1
+	Common Border	: Yes
+	
+[Line: SGST_UTGSTLP1]
+	
+	Space Top		: 1
+	Space Bottom	: 1
+	Border			: Thin Bottom
+	Field			: SGST_UTGSTLP1_Fi1
+	
+	
+[Field: SGST_UTGSTLP1_Fi1]
+	
+	Set as			: "SGST/UTGTS"
+	Full Width		: Yes
+	Align			: Center
+	
+[Line: Rate_P1]
+	
+	Space Top		: 1
+	Field			: Rate_L2_Fi22,Amount_Fi3
+	
+[Field: Rate_L2_Fi22]
+	
+	Set as			: "Rate %"
+	Border			: Thin Right
+	Full Width		: Yes
+	Align			: Center
+	
+[Field: Amount_Fi3]
+	
+	Set as			: "Amount"
+	Full Width		: Yes
+	Align			: Center
+;========================================================================================================================	
+
+
+
+
+[Part: IGST_RP1]
+	
+	Width			: 20 % Page
+	Border			: Thin Box
+	Part			: IGST_RP1_L1,IGST_RP1_L2
+	Vertical		: Yes
+	
+[Part: IGST_RP1_L1  ]
+	
+	Line			: IGST_RP1_L1
+	
+	
+[Part: IGST_RP1_L2]
+	
+	Line			: IGST_RP1_L2
+	Common Border	: Yes
+	
+[Line: IGST_RP1_L1]
+	
+	Space Top		: 1
+	Space Bottom	: 1
+	Border			: Thin Bottom
+	Field			: IGST_RP1_L1_Fi1
+	
+[Field: IGST_RP1_L1_Fi1]
+	
+	Set as			: "IGST"
+	Full Width		: Yes
+	Align			: Center
+	
+
+
+[Line: IGST_RP1_L2]
+	
+	Space Top		: 1
+	Field			: IGST_RP1_L2_Fi2,Amount_Fi33
+	
+[Field:  IGST_RP1_L2_Fi2]
+	
+	Set as			: "Rate %"
+	Border			: Thin Right 
+	Full Width		: Yes
+	Align			: Center
+	
+[Field: Amount_Fi33]
+	
+	Set as			: "Amount"
+	Full Width		: Yes
+	Align			: Center
+	
+[Part: Cess_RP1]
+	
+	Width			: 13 % Page
+	Border			: Thin Box
+	Line			: Cess_RP1_L1
+	
+[Line: Cess_RP1_L1]
+	
+	Space Top		: 2
+	Field			: Cess_RP1_L1_Fi1
+	
+[Field: Cess_RP1_L1_Fi1]
+	
+	Set as			: "Cess"
+	Full Width 		: Yes
+	Align           : Center        		                                                                                                                                                                                          
+
+[Part: TotalTaxValue_RP3]
+	
+	Width			: 18 % Page
+	Border			: Thin Box
+	Line			: TotalTaxValue_RP3_L1
+	
+[Line: TotalTaxValue_RP3_L1]
+	
+	Space Top		: 2
+	Field			: TotalTaxValue_RP3_L1_Fi1
+	
+[Field: TotalTaxValue_RP3_L1_Fi1]
+	
+	Set as			: "Total Tax Value"
+	Full Width		: Yes
+	Align			: Center
+	
+[Part: MidPart5_TaxValu]
+	
+	Height			: 4 % page
+	Width			: Yes
+	Border			: Thin Bottom
+	Line			: MidPart5_TaxValu_L1
+	Common Border	: Yes
+	
+[Line: MidPart5_TaxValu_L1]
+	
+	Space Top		: 1
+	Field			: MidPart5_TaxValu_Fi1,Rate_Fi2,Amount_Fi23,SGSTRate_Fi3,SGSTAmount_Fi33,IGSTRate_Fi44,IGSTAmount_Fi55,Cess_Fi66,TotalTaxValue_Fi77
+	
+[Field:  MidPart5_TaxValu_Fi1]
+	
+	Set as			:  #HsnCode_L2_Fi2;"64041990"  ;#$GSTItemHSNCodeEx
+	Indent			: 3
+	Border			: Thin Right
+	Width			: 20.10 % Page
+	
+[Field:Rate_Fi2]
+	
+	Set as			: "0"
+	Border			: Thin Right
+	Width			: 9.50 % Page
+	Indent			: 2
+	
+[Field: Amount_Fi23]
+	
+	Set as			: "0"
+	Border			: Thin Right
+	Width			: 10.50  % Page
+	Indent			: 2
+	
+[Field: SGSTRate_Fi3]
+	
+	Set as			: "0"
+	Border			: Thin Right
+	Width			: 9.45 % Page
+	Indent			: 2
+	
+[Field: SGSTAmount_Fi33]
+	
+	Set as			: "0"
+	Border			: Thinn Right
+	Width			: 10.65 % page
+	Indent			: 2
+	
+[Field: IGSTRate_Fi44]
+	
+	Set as			: 		  if ($LedgerEntries[1].LedgerName) contains "IGST" then $$FilterValue:$BasicRateOfInvoiceTax:LedgerEntries:1:IsSameAddlTax else +
+							  IF ($LedgerEntries[2].LedgerName) contains "IGST" then $$FilterValue:$BasicRateOfInvoiceTax:LedgerEntries:2:IsSameAddlTax else +
+							  IF ($LedgerEntries[3].LedgerName) contains "IGST" then $$FilterValue:$BasicRateOfInvoiceTax:LedgerEntries:3:IsSameAddlTax else +
+							  IF ($LedgerEntries[4].LedgerName) contains "IGST" then $$FilterValue:$BasicRateOfInvoiceTax:LedgerEntries:4:IsSameAddlTax else +
+							  IF ($LedgerEntries[5].LedgerName) contains "IGST" then $$FilterValue:$BasicRateOfInvoiceTax:LedgerEntries:5:IsSameAddlTax else +
+							  IF ($LedgerEntries[6].LedgerName) contains "IGST" then $$FilterValue:$BasicRateOfInvoiceTax:LedgerEntries:6:IsSameAddlTax else "";@@tax_value;if $$FullList:Allledgerentries:$Ledger contains "IGST" then $IGSTrate else "18";$$AsAmount:$LedgerEntries[1,($$IsSysNameEqual:IGST:($GSTDutyHead:Ledger:$LedgerName))].Amount;$IGSTRate;"12";IF $IsRateOverrridden Then $$CollectionField:$GSTOverdnIGSTRate:1:AccountingAllocations Else 0;"18%";$$;$BasicRateOfInvoiceTax:$IGSTrate ;$$LocaleString:#TotalTax_Fi77; $IGSTrate;If ##InVchFill Then $$Value Else @SetVal;$BasicRateOfInvoiceTax
+	Border			: Thin Right
+	Width			: 9.60 % Page
+	Indent			: 2
+	Format      	: "NoZero,Decimals:-1"
+	;Call			: #Allledgerenteries1
+	
+;[Function: #Allledgerenteries1]
+;[Collection:tax]
+[System: Formula]	
+;	Walk: allinventoryentries
+tax_value:IF ($LedgerEntries[2].LedgerName) contains "IGST" then $CGSTrate else IF ($LedgerEntries[3].LedgerName) contains "IGST" then $CGSTrate else IF ($LedgerEntries[4].LedgerName) contains "IGST" then $LedgerEntries[4].Amount+
+																	else IF ($LedgerEntries[5].LedgerName) contains "IGST" then $LedgerEntries[5].Amount else IF ($LedgerEntries[6].LedgerName) contains "IGST" +
+																then $LedgerEntries[6].Amount else "0.00";if $$FullList:Allledgerentries:$Ledger contains "IGST" then $IGSTrate else "18"
+;[Collection: Allledgerenteries]
+	
+	
+	
+[Field: IGSTAmount_Fi55]
+	
+	Set as			: #TotalTax_Fi77;"228.36"
+	Border			: Thin Right
+	Width			: 10.60 % Page
+	Indent			: 2
+	
+[Field: Cess_Fi66]
+
+	Set as			: "0"
+	Border			: Thin Right
+	Width			: 13.10 % Page
+	Indent			: 2
+	
+[Field: TotalTaxValue_Fi77]
+	
+	set as			: #TotalTax_Fi77;"228.36"
+	Indent			: 3
+	
+[Part: BottomPart1_Total1]
+	
+	Height			: 4 % Page
+	Width			: Yes
+	Border			: Thin Box
+	Line			: BottomPart1_Total_L1
+	Common Border	: Yes
+	
+[Line: BottomPart1_Total_L1]
+	
+	Space Top		: 1
+	Field			: BottomPart1_Total_L1_Fi1,BottomPart1_Total_L1_Fi2,BottomPart1_Total_L1_Fi3
+	
+
+[Field:  BottomPart1_Total_L1_Fi1]
+	
+	Set as			: "Total Tax"
+	Border			: Thin Right
+	Indent			: 1
+	Width			: 69.60 % Page
+	Style			: Normal Bold 
+	
+[Field: BottomPart1_Total_L1_Fi2]
+	
+	Set as			: #TotalTax_Fi77;"228.36"
+	Border			: Thin Right
+	Width			: 10.55 % Page
+	Indent			: 2
+	
+[Field: BottomPart1_Total_L1_Fi3]
+	
+	Use				: Name Field
+	Set as			: #TotalTax_Fi77;"228.36"
+	Indent			: 17
+	Border			: Thin Left
+	
+[Part: TotalInvoiceValue_BP2]
+	
+	Height			: 4 % Page
+	Width			: Yes
+	Border			: Thin Bottom
+	Line			: TotalInvoiceValue_BP2_L1,
+	
+
+[Line:  TotalInvoiceValue_BP2_L1]
+	
+	Space Top		: 1
+	Field			:  TotalInvoiceValue_BP2_L1_Fi1,TotalInvoiceValue_BP2_Fi2
+	
+[Field:  TotalInvoiceValue_BP2_L1_Fi1]
+	
+	Set as			: "Total invoice Value"
+	Indent			: 1
+	Style			: Normal Bold
+	
+[Field: TotalInvoiceValue_BP2_Fi2]
+	
+	;Use				: Amount Field
+	Set as			: #Total_Fi7;"227758.36"
+	Space Left		: 79 % Page
+	Style			: Normal Bold
+	
+[Part: TotalInwordBP3]
+	
+	Height			: 4 % page
+	Width			: Yes
+	Border			: Thin Bottom
+	Line			: TotalInwordBP3_L1
+	
+[Line: TotalInwordBP3_L1]
+	
+	Space Top		: 1
+	Field			: TotalInwordBP3_L1_Fi1,TotalInwordBP3_L1_Fi2
+	
+[Field: TotalInwordBP3_L1_Fi1]
+	
+	Use				: MediumPrompt
+	Set as			: "Total"
+	Style			: Normal Bold
+	Indent			: 1
+	
+[Field: TotalInwordBP3_L1_Fi2]
+	
+	Set as			: $$InWords:#Total_Fi7 ;$$InWords:#AmountField:Total_Fi7  ;Amountinword ;#Total_Fi7;+"Amount In Words";"One Thousand Four Handred Ninety Seven Rupees only"
+	Style			: Normal Bold
+	
+[Part: Carrier_BP4]
+	
+	Part			: CarrierName_LP1
+	Right Part		: AWBNumber_RP1
+	
+
+[Part: CarrierName_LP1]
+	
+	Height			: 4 % page
+	Width			: Yes 
+	; Border			:  Thin Bottom
+	Line			:  CarrierName_LP1_L1
+	
+[Line: CarrierName_LP1_L1]
+	
+	Space Top		: 1
+	Field			: CarrierName_LP1_L1_Fi1,CarrierName_LP1_L1_Fi2
+	
+[Field: CarrierName_LP1_L1_Fi1]
+	
+	Use				: mediumPrompt
+	Set as			: "Carrier"
+	Indent			: 1
+	Style			: Normal Bold
+	
+[Field: CarrierName_LP1_L1_Fi2]
+	
+	Set as			: "DELHIVERY"
+	Indent			: 1
+	Style			: Normal Bold
+	
+[Part: AWBNumber_RP1]
+	
+	
+	
+	;Width			: 30 % Page
+	; Border			:  Thin Bottom
+	Line			: AWBNumber_RP1_L1
+	
+/*[Border: Full Thin Bottom11]
+
+    Bottom      : Thin, Full Length*/
+
+	
+[Line: AWBNumber_RP1_L1]
+	
+	Space Top		: 1
+	Field			: AWBNumber_RP1_L1_Fi1,AWBNumber_RP1_L1_Fi2
+	
+[Field: AWBNumber_RP1_L1_Fi1]
+	
+	Use				: MediumPrompt
+	Set as			: "AWB Number"
+	Indent			: 1
+	
+[Field: AWBNumber_RP1_L1_Fi2]
+	
+	Set as			: "854575121235"
+	Style			: Normal BolBd
+	
+[Part: SignatoryBP5]
+	
+	Left Part		: SignatoryBP5_LP1
+	Right Part		: AuthorisedSignatory_RP1          
+	
+[Part: SignatoryBP5_LP1]
+	
+	Height			: 20 % Page
+	Width			: 60  % Page
+	Border			: Thin Box
+	Line			: SignatoryBP5_L1,SignatoryBP5_L12,SignatoryBP5_L13
+	
+[Line: SignatoryBP5_L1]
+	
+	Space Top		: 1
+	Field			: SignatoryBP5_L1_Fi1
+	
+[Field: SignatoryBP5_L1_Fi1] 
+	
+	Set as			: "1. Products being sent this invoice are for personal consumption of the "
+	Indent			: 2
+	Style			: Normal Bold
+	
+[Line: SignatoryBP5_L12]	
+	
+	Space Top		: 1
+	Field			: SignatoryBP5_L1_Fi22
+	
+	
+[Field: SignatoryBP5_L1_Fi22]
+	
+	Set as			: "customer and not for re-sales or commercial purposes"
+	Style			: Normal Bold
+	
+[Line: SignatoryBP5_L13]
+	
+	Space Top		: 5
+	Field			:   SignatoryBP5_L13_Fi3 
+	
+[ Field:  SignatoryBP5_L13_Fi3]
+	 
+	Set as			: "E.&.O.E"
+	Indent			: 1
+	
+[Part: AuthorisedSignatory_RP1]
+	
+	Width			: 50 % Page
+	Border			: Thin Box
+	Line			:  AuthorisedSignatory_RP1_L1,AuthorisedSignatory_RP1_L2
+	
+[Line:  AuthorisedSignatory_RP1_L1]
+
+	Space Top		: 1
+	Field			:  AuthorisedSignatory_RP1_L1_Fi1
+	
+[Field:  AuthorisedSignatory_RP1_L1_Fi1]
+	
+	Set as			: "For Reliance Retails LTD"
+	Indent			: 2
+	
+[Line: AuthorisedSignatory_RP1_L2]
+	
+	Space Top		: 7
+	Field			: AuthorisedSignatory_RP1_L2_Fi2
+	
+[Field: AuthorisedSignatory_RP1_L2_Fi2]
+	
+	Set as			: "Authorised Signatory"
+	Indent			: 2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	;Common Border	: Yes
+/*[Line: AllTaxValue_MidPart4_L1]
+	
+	Space Top		: 1
+	/*Space Bottom	: 6*/
+	;Border			: Thin Right
+	;Field			: AllTaxValue_MidPart4_L1_Fi1,CGST_L2
+	
+/*[Field: AllTaxValue_MidPart4_L1_Fi1]
+	
+	Set as			: "HSN Code"
+	Border			: Thin Right
+	Width			: 15 % Page
+	Indent			: 2
+	
+/*[Line: CGST_L2]
+	
+	Space Top		: 1
+	Field			: CGST_L2_Fi2*/
+	
+/*[Field: CGST_L2]
+	
+	Set as			: "CGST"
+	Indent			: 8	
+	Border			: Thin Right
+	Width			: 20 % Page
+	Border			: Thin Bottom*/
+ /*[Line: HSNCode_L2]
+	
+	Space Top		: 10
+	Field			: HSNCode_L2_Fi22
+	
+[Field: HSNCode_L2_Fi22]
+	
+	Set as			: "8765"
+	Indent			: 2*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+	
+	
+	
+	
